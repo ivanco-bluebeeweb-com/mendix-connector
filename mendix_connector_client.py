@@ -10,7 +10,9 @@ class MendixClient:
         self.api_token = api_token.strip()
         self.base_url = (base_url.strip() if base_url else DEFAULT_BASE).rstrip("/")
         self.headers = {
-            "Authorization": f"Bearer {self.api_token}" if "Authorization" == "Authorization" else self.api_token,
+            "Authorization": f"Bearer {self.api_token}",
+            "Mendix-ApiKey": self.api_token,
+            "Mendix-Username": self.api_token,
             "Content-Type": "application/json",
             "User-Agent": "Imperal-Mendix-Connector/1.0.0"
         }
